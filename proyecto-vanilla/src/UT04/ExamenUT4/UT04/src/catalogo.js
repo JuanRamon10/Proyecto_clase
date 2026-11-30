@@ -46,8 +46,12 @@ const vaciarElementosHijos = () =>{
              for(let i= 0; i <= catalogosEvento.childElementCount ;i++) {
             catalogosEvento.removeChild(catalogosEvento.firstElementChild)
       } 
+     }
+    /*  version mejorada
+     while(catalogosEvento.firstChild){
+        catalogosEvento.removeChild(catalogosEvento.firstElementChild)
      } 
-
+     */
 
 }
 
@@ -57,6 +61,7 @@ const mostrarTarjeta = (eventos)=>{
     if(Array.isArray(eventos)){
         //He hecho el foreach ya que el map me devuelve un array y de esta forma me ahorro dolor de cabeza
         const catalogosEvento = document.getElementById("catalogoEventos")
+        let elemento ="";
         eventos.forEach(v=>{
             catalogosEvento.insertAdjacentHTML("beforeend",`<div id=${v.id}><p>${v.id}</p>
                 <p>Nombre: ${v.nombre}</p>
@@ -65,9 +70,15 @@ const mostrarTarjeta = (eventos)=>{
                 <p>Categoria: ${v.categoria}</p>
                 <p>Fecha: ${v.fecha}</p>
                 <p>Precio: ${v.precio > 0 ? `${v.precio}€` : "Entrada Gratuita"}</p>
-                <p>Entradas disponibles:${v.entradasDisponibles}</p>
+                <p>Entradas disponibles: ${v.entradasDisponibles}</p>
                 <p>Destacado: ${v.destacado}</p>
-                <p>Servicios: ${v.servicios}}</p>
+                <p>Servicios: </p>
+                <ul>
+                ${v.servicios.map((s,i,array)=>{
+                    elemento += `<li>${s}</li>`
+                })}
+                    ${elemento} 
+                </ul>
                 </div>
                 
                 `)
@@ -84,11 +95,15 @@ const mostrarTarjeta = (eventos)=>{
 } 
 
 const mostrarServicios =(eventos)=>{
-if(Array.isArray(eventos)){
-    eventos["servicios"].forEach(()=>{
-
+    let elemento = ""
+    if(Array.isArray(eventos)){
+    
+    eventos.forEach((v)=>{
+        v.servicios.map((s,i,array)=>{
+            elemento += `<li>${s}<li>`
+        })
     })
-}
+   return elemento
 /* He intentado sacarlo on toString y de varias maneras pero no he caido en como resolverlo correctamente
 la extracion a p de servicios
       eventos.forEach((v)=>{
@@ -98,7 +113,7 @@ la extracion a p de servicios
         }))
     })
         */
- eventos.forEach((v)=>{
+/* eventos.forEach((v)=>{
         console.log(v.servicios.forEach(s=>{
             s =`${s} ,`
             
@@ -121,6 +136,7 @@ la extracion a p de servicios
 
 /*/
 
+    }
 }
 
 export{renderizarCatalogo}
