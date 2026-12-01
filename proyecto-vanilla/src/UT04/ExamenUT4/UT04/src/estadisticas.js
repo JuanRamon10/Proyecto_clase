@@ -45,4 +45,30 @@ const sacarMediaPrecios = (eventosVisibles)=>{
 
 
 
-export{calcularYMostrarEstadisticas}
+const auditarEventos= (arrayEventos)=>{
+    const elemento= `<span class= badge-aforo>¡ÚLTIMAS PLAZAS DISPONIBLES!</span >`
+    const acabado = `<p class= alerta-error>AGOTADO</p>`
+    if(Array.isArray(arrayEventos)){
+        arrayEventos.forEach((v)=>{
+            const id= document.getElementById(v.id);
+            if(v.entradasDisponibles < 10 && v.entradasDisponibles > 0){
+               const primerBoton= id.getElementsByTagName("ul")[0]
+               primerBoton.insertAdjacentHTML("beforeend",elemento)
+            }
+            if(v.entradasDisponibles === 0){
+               const divBotones=  id.getElementsByTagName("div")[0]
+                divBotones.innerHTML= acabado;
+            }
+        })
+        
+
+    }
+
+}
+    
+
+
+
+
+
+export{calcularYMostrarEstadisticas,auditarEventos}

@@ -11,7 +11,9 @@
   background-color: #fff9db;
   border: 2px solid #e0b400;
 }
-
+.oculto {
+  display: none;
+}
 /* Evento favorito */
 .evento-favorito {
   background-color: #d3f9d8;

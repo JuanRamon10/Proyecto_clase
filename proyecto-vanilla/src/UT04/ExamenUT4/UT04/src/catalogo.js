@@ -1,6 +1,7 @@
 "use strict"
-
+import {conmutarFavorito}from"./interacciones.js"
 const renderizarCatalogo = (eventos, identificador)=>{
+    
     if(Array.isArray(eventos)){
       const elementoIdentificado = document.getElementById(identificador)
         vaciarElementosHijos() 
@@ -79,14 +80,24 @@ const mostrarTarjeta = (eventos)=>{
                 })}
                     ${elemento} 
                 </ul>
+                <div>
+                <button>Marcar Favorito</button>
+                <button>Archivar/Eliminar</button>
                 </div>
-                
+                </div>
                 `)
                 if(v.destacado=== true){
                    const elemetoId= document.getElementById(v.id)
                     elemetoId.classList.add("destacado")
                 }
-        })
+                //opcion A si ya le asigno las funciones me ahorro el dolor de cabeza de ver como sacar la id
+               // se suponia que al hacer esto pasaria a aplicarse la funcion a todas las targetas
+               //pero al tocar click no cambia nada hay desbordamiento no entiendo eso
+               /* const botones = catalogosEvento.getElementsByTagName("div")[1]
+        
+                    botones.firstElementChild.onclick=()=>{conmutarFavorito(v.id)}
+                * */
+                })
 
 
     }
