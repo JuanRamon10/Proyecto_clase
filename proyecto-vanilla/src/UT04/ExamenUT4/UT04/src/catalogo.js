@@ -49,8 +49,8 @@ const vaciarElementosHijos = () =>{
             catalogosEvento.removeChild(catalogosEvento.firstElementChild)
       } 
      }
-    /*  version mejorada
-     while(catalogosEvento.firstChild){
+     /*
+     while(catalogosEvento.firstElementChild){
         catalogosEvento.removeChild(catalogosEvento.firstElementChild)
      } 
      */
@@ -63,30 +63,32 @@ const mostrarTarjeta = (eventos)=>{
     if(Array.isArray(eventos)){
         //He hecho el foreach ya que el map me devuelve un array y de esta forma me ahorro dolor de cabeza
         const catalogosEvento = document.getElementById("catalogoEventos")
-        let elemento ="";
+
         eventos.forEach(v=>{
-            catalogosEvento.insertAdjacentHTML("beforeend",`<div id=${v.id}><p>${v.id}</p>
-                <p>Nombre: ${v.nombre}</p>
-                <p>Municipio: ${v.municipio}</p>
-                <p>Recinto: ${v.recinto}</p>
-                <p>Categoria: ${v.categoria}</p>
-                <p>Fecha: ${v.fecha}</p>
-                <p>Precio: ${v.precio > 0 ? `${v.precio}€` : "Entrada Gratuita"}</p>
-                <p>Entradas disponibles: ${v.entradasDisponibles}</p>
-                <p>Destacado: ${v.destacado}</p>
-                <p>Servicios: </p>
-                <ul>
-                ${v.servicios.map((s,i,array)=>{
+            let elemento = `<div id=${v.id}><p>${v.id}</p>`
+               elemento += `<p>Nombre: ${v.nombre}</p>`
+               elemento +=  `<p>Municipio: ${v.municipio}</p>`
+               elemento +=  `<p>Recinto: ${v.recinto}</p>`
+               elemento +=  `<p>Categoria: ${v.categoria}</p>`
+               elemento +=  `<p>Fecha: ${v.fecha}</p>`
+               elemento +=  `<p>Precio: ${v.precio > 0 ? `${v.precio}€` : "Entrada Gratuita"}</p>`
+               elemento +=  `<p>Entradas disponibles: ${v.entradasDisponibles}</p>`
+               elemento +=  `<p>Destacado: ${v.destacado}</p>`
+               elemento +=  `<p>Servicios: </p>`
+               elemento +=  `<ul>`
+                v.servicios.map((s,i,array)=>{
                     elemento += `<li>${s}</li>`
-                })}
-                    ${elemento} 
-                </ul>
-                <div>
-                <button>Marcar Favorito</button>
-                <button>Archivar/Eliminar</button>
-                </div>
-                </div>
-                `)
+                
+                })
+                     
+                elemento +=  `</ul>`
+                elemento +=  `<div>`
+                elemento +=  `<button>Marcar Favorito</button>`
+                elemento +=  `<button>Archivar/Eliminar</button>`
+                elemento +=  `</div>`
+                elemento +=  `</div>`
+                catalogosEvento.insertAdjacentHTML("beforeend",elemento);
+
                 if(v.destacado=== true){
                    const elemetoId= document.getElementById(v.id)
                     elemetoId.classList.add("destacado")
