@@ -44,7 +44,8 @@ const vaciarElementosHijos = () =>{
         })
      */   //<= asi completa todo y no hace la mitad
      if(catalogosEvento.childElementCount > 0){
-             for(let i= 0; i <= catalogosEvento.childElementCount ;i++) {
+        const nunHijos = catalogosEvento.childElementCount
+             for(let i= 0; i < nunHijos ;i++) {
             catalogosEvento.removeChild(catalogosEvento.firstElementChild)
       } 
      }
